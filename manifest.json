@@ -1,0 +1,25 @@
+{
+  "id": "platinum",
+  "name": "Platinum",
+  "version": "1.0.0",
+  "author": "CaramelCommunity",
+  "min_client_version": "1.0.0",
+  "abi": "arm64-v8a",
+  "minecraft_versions": ["1.26.60.4"],
+  "icon": "icon.png",
+  "description": "PRE-ALPHA SCAFFOLD — the gameplay features are NOT implemented yet; this build only initialises, checks the loader ABI, and detects the launcher. Planned ports: Platinum — All-in-one Bedrock 1.26.60.4 enhancement suite built for CaramelClient (.universe). Combines: (1) 3x3 Fast Pickaxe Mining — any pickaxe mines a 3x3 face-aligned area with boosted break speed; (2) RGB Tool & Thin Block Selection Outlines — rainbow-cycling Actions & Stuff-style held-tool outline and thin RGB block selection wireframe; (3) Custom Mojang Studios Animated Loading Screen (66 frames); (4) Joyful Motions — fluid player combat, swim, and movement animations; (5) Lively Turtle Helmet — animated turtle crest that hides in its shell below 40% HP; (6) Jade HUD — block, mob, and container info tooltip; (7) Sodium Optimizer — chunk/entity culling & frame pacing; (8) Distant Horizons — extended LOD & horizon fog; (9) Spatial GUI — 3D floating inventory & container panels; (10) Snappy Blocks — pop-in block placement & bouncy item drops; (11) Timber — chop a whole tree from one log; (12) Traveler's Lantern — hands-free swinging belt lantern. Open the glassmorphic Dear ImGui settings menu anytime with /Open in chat. WARNING: Built for CaramelClient. Do NOT load in LeviLauncher — LeviLauncher is detected at startup and will trigger a compatibility warning.",
+  "native_libs": ["lib/libplatinum.so"],
+  "berry_api_dependencies": ["world"],
+  "hooks": [],
+  "dependencies": [],
+  "permissions": [
+    "read_memory",
+    "write_memory",
+    "render_hook",
+    "file_system",
+    "ui",
+    "entities",
+    "world",
+    "audio"
+  ]
+}
