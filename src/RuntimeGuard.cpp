@@ -2,6 +2,7 @@
 #include <fstream>
 #include <algorithm>
 #include <cctype>
+#include <iterator>
 
 namespace caramel_aio {
 
@@ -12,23 +13,19 @@ static std::string toLower(std::string s) {
     return s;
 }
 
+static std::string readLower(const char* path, std::size_t maxBytes) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in.is_open()) return {};
+    std::string data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    if (data.size() > maxBytes) data.resize(maxBytes);
+    return toLower(std::move(data));
+}
+
 LauncherCheckResult detectLauncherRuntime() {
     LauncherCheckResult res;
-    std::string combined;
-
-    if (std::ifstream cmd("/proc/self/cmdline"); cmd.is_open()) {
-        std::string line;
-        std::getline(cmd, line, '\0');
-        combined += toLower(line) + "\n";
-    }
-    if (std::ifstream maps("/proc/self/maps"); maps.is_open()) {
-        std::string line;
-        int count = 0;
-        while (std::getline(maps, line) && count < 400) {
-            combined += toLower(line) + "\n";
-            ++count;
-        }
-    }
+    std::string combined = readLower("/proc/self/cmdline", 64 * 1024);
+    combined += '\n';
+    combined += readLower("/proc/self/maps", 4 * 1024 * 1024);
 
     if (combined.find("levilauncher") != std::string::npos ||
         combined.find("levi_launcher") != std::string::npos ||
