@@ -1,0 +1,5 @@
+The headers under native/include/pl are copied from the SweetLoader project
+(https://github.com/ChimeraAnt-DEV/SweetLoader), licensed under the Apache
+License 2.0. See LICENSE in this directory. They are the public mod-SDK
+declarations only; the implementation is provided by the client's resident
+libsweetloader.so at runtime.

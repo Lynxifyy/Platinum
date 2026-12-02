@@ -2,7 +2,9 @@
   "type": "preload-native",
   "name": "Platinum",
   "author": "CaramelCommunity",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "abi": "arm64-v8a",
+  "game_version": "1.26.60.4",
   "entry": "libplatinum.so",
   "icon": "icon.png",
   "minecraft_versions": ["1.26.60.4"]
