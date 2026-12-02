@@ -78,7 +78,7 @@ jobs:
           names = set(zipfile.ZipFile("Platinum-1.26.60.4.universe").namelist())
           for required in ("manifest.json", "icon.png", "lib/libplatinum.so"):
               assert required in names, required
-          frames = [n for n in names if n.startswith("assets/loading_screen/")]
+          frames = [n for n in names if n.startswith("assets/loading_screen/") and n.endswith(".png")]
           assert len(frames) == 66, len(frames)
           print("package OK:", len(names), "entries")
           PY
