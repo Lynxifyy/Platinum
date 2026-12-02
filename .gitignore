@@ -5,3 +5,9 @@ pkg/
 *.so
 *.o
 .openhands/
+
+dist/
+*.zip
+*.sha256
+__pycache__/
+*.pyc
