@@ -79,22 +79,28 @@ jobs:
       - name: Build (Rust core + C++ mod)
         run: cmake --build build-arm64 -j"$(nproc)"
 
-      - name: Strip
-        run: |
-          STRIP="${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
-          "$STRIP" --strip-unneeded build-arm64/libplatinum.so
-
       - name: Verify the ABI
         run: |
           NM="${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
           readelf -h build-arm64/libplatinum.so | grep -q AArch64
           "$NM" -D --defined-only build-arm64/libplatinum.so | grep -q ' T PLGetModRegistration'
-          # The core is linked in, not left dangling.
-          "$NM" -D --defined-only build-arm64/libplatinum.so | grep -q ' T pl_core_init'
+          # The core is linked in: present in the symbol table, not left dangling.
+          "$NM" build-arm64/libplatinum.so | grep -qE ' [tT] pl_core_init$'
+          "$NM" build-arm64/libplatinum.so | grep -qE ' [tT] pl_pace_decision$'
+          if "$NM" -D -u build-arm64/libplatinum.so | grep -q 'pl_core_'; then
+            echo "the Rust core was left unresolved" >&2
+            exit 1
+          fi
           # The SDK symbols stay unresolved on purpose: the launcher's libsweetloader.so provides them.
           unresolved="$("$NM" -D -u build-arm64/libplatinum.so | grep -c '_ZN2pl' || true)"
           test "$unresolved" -ge 8
           echo "native mod OK: $unresolved unresolved pl:: symbols"
+
+      - name: Strip
+        run: |
+          STRIP="${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          "$STRIP" --strip-unneeded build-arm64/libplatinum.so
+          ls -l build-arm64/libplatinum.so
 
       - name: Package native zip
         run: python3 tools/package_native.py --build build-arm64 --out dist
