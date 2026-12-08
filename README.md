@@ -121,9 +121,15 @@ cmake -S . -B build-arm64 ... -DPLATINUM_CORE_LIB=/path/libplatinum_core.a
 Fast feedback without a device or an NDK:
 
 ```bash
-cargo test --manifest-path core/Cargo.toml   # 53 tests
-./tools/hostcheck/check.sh                   # compiles every native translation unit
+cargo test --manifest-path core/Cargo.toml      # 54 tests
+./tools/hostcheck/check.sh                      # compiles every native translation unit
+./tools/hostcheck/check.sh --lifecycle          # ...and runs load/enable/disable/unload
 ```
+
+The lifecycle harness links the mod against the host build of the Rust core and stand-ins for the
+SweetLoader SDK, then runs the real registration entry point. It proves the whole C ABI resolves,
+that the catalogue becomes a schema the launcher accepts, and that teardown is clean — none of which
+needs a phone.
 
 ## Installing
 

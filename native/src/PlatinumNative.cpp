@@ -23,6 +23,7 @@
 
 #include <atomic>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -79,6 +80,10 @@ std::string package_name() {
 }
 
 std::string config_path() {
+  // An explicit override keeps the host harness and a shared-device test off the real profile.
+  if (const char* override = std::getenv("PLATINUM_CONFIG"); override != nullptr && *override != '\0') {
+    return override;
+  }
   const std::string package = package_name();
   const std::string internal_dir = "/data/data/" + package + "/files/platinum";
   std::error_code ec;

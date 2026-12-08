@@ -30,13 +30,21 @@ jobs:
         run: cargo test --manifest-path core/Cargo.toml --all-targets
 
   host-check:
-    name: Host syntax check (native mod)
+    name: Host checks (native mod)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+
       - name: Compile every translation unit
         run: ./tools/hostcheck/check.sh
+
+      - name: Link and run the lifecycle harness
+        run: ./tools/hostcheck/check.sh --lifecycle
 
   android-native:
     name: Android arm64-v8a native mod
