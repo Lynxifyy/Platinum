@@ -21,6 +21,9 @@ STUBS="$ROOT/tools/hostcheck/stubs"
 CXX="${CXX:-g++}"
 CXXFLAGS=(-std=c++20 -Wall -Wextra -Wpedantic -I "$ROOT/native/include" -I "$ROOT/native/src" -I "$STUBS")
 
+echo "== catalogue coverage"
+python3 "$ROOT/tools/hostcheck/catalog_coverage.py"
+
 status=0
 for source in "$ROOT"/native/src/*.cpp; do
   printf '== syntax %s\n' "${source#"$ROOT"/}"
