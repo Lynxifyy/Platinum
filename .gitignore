@@ -11,3 +11,6 @@ dist/
 *.sha256
 __pycache__/
 *.pyc
+
+# Rust core
+core/target/

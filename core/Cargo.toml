@@ -1,0 +1,20 @@
+[package]
+name = "platinum_core"
+version = "2.0.0"
+edition = "2021"
+description = "Platinum mod core: settings, profiles, module catalogue, frame pacing and input scheduling."
+license = "MIT"
+
+[lib]
+name = "platinum_core"
+crate-type = ["staticlib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "unwind"
+overflow-checks = true
+
+[profile.dev]
+panic = "unwind"
