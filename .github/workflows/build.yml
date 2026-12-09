@@ -118,6 +118,9 @@ jobs:
           assert manifest["entry"] == "libplatinum.so", manifest
           assert manifest["abi"] == "arm64-v8a", manifest
           assert manifest["game_version"] == "1.26.60.4", manifest
+          # The launcher matches minecraft_versions exactly or by prefix, and its resolved version
+          # spelling is not guaranteed, so the patterns must be wildcards.
+          assert any("*" in p for p in manifest["minecraft_versions"]), manifest
           print("package OK:", sorted(names))
           PY
 
