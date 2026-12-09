@@ -134,7 +134,15 @@ needs a phone.
 ## Installing
 
 Import `dist/Platinum-1.26.60.4-native.zip` through CaramelClient's mod manager. The archive holds
-`manifest.json`, `libplatinum.so` and `icon.png`. Settings are stored at
+`manifest.json`, `libplatinum.so` and `icon.png`.
+
+The manifest declares `"minecraft_versions": ["1.26.60*", "26.60*"]`. That is deliberate:
+CaramelClient gates a mod on that list with an exact string match or a `prefix*`
+(`ModNativeLoader.matchesMinecraftVersionPattern`), and the version it compares against is whatever
+it resolved for the instance — the APK version name (`1.26.60.4`), a version code (`1.26.60.04`), or
+a file-name hint (`26.60`). Pinning one exact spelling makes the launcher skip the mod as
+incompatible on an instance that spells it differently. `tools/package_native.py` fails the package
+step if the patterns stop covering those spellings. Settings are stored at
 `/data/data/com.mojang.minecraftpe/files/platinum/config.json`, or under
 `/sdcard/Android/data/com.mojang.minecraftpe/files/platinum/config.json` when the internal path is
 not writable.

@@ -7,5 +7,5 @@
   "game_version": "1.26.60.4",
   "entry": "libplatinum.so",
   "icon": "icon.png",
-  "minecraft_versions": ["1.26.60.4"]
+  "minecraft_versions": ["1.26.60*", "26.60*"]
 }
